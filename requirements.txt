@@ -1,0 +1,8 @@
+pandas
+pymongo
+redis
+happybase
+matplotlib
+seaborn
+jupyter
+notebook

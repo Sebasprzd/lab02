@@ -1,0 +1,45 @@
+services:
+  zookeeper:
+    image: zookeeper:3.8
+    container_name: lab_zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOO_MY_ID: 1
+      ZOO_SERVERS: server.1=0.0.0.0:2888:3888;zookeeper
+
+  mongodb:
+    image: mongo:7.0
+    container_name: lab_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7.2
+    container_name: lab_redis
+    ports:
+      - "6379:6379"
+
+  hbase:
+    image: harisekhon/hbase:1.4
+    container_name: lab_hbase
+    depends_on:
+      - zookeeper
+    ports:
+      - "16000:16000"
+      - "16010:16010"
+      - "16020:16020"
+      - "16030:16030"
+      - "9090:9090"
+      - "9095:9095"
+    environment:
+      HBASE_MANAGES_ZK: "false"
+      ZOOKEEPER_QUORUM: zookeeper
+    volumes:
+      - hbase-data:/hbase-data
+
+volumes:
+  mongo-data:
+  hbase-data:

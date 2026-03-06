@@ -1,0 +1,17 @@
+# Entornos
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Datos pesados (no subir a GitHub)
+data/*.csv
+ecommerce_data.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# SO/Editor
+.DS_Store
+Thumbs.db
+.vscode/*.log
